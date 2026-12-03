@@ -29,6 +29,8 @@ return {
         require("luasnip").filetype_extend("vue", { "html" })
         require("luasnip").filetype_extend("react", { "html" })
 
+        cmp.register_source("spell", require("joseph.spell_completion"))
+
         cmp.setup({
             completion = {
                 completeopt = "menu,menuone,preview,noselect",
@@ -62,11 +64,14 @@ return {
             }),
             -- sources for autocompletion
             sources = cmp.config.sources({
+                { name = "lazydev", group_index = 0 },
                 { name = "nvim_lsp" },
                 { name = "luasnip" }, -- snippets
                 { name = "buffer" }, -- text within current buffer
                 { name = "path" }, -- file system paths
                 { name = "render-markdown" }, -- markdowns with logos, colors, etc
+            }, {
+                { name = "spell", keyword_length = 3 },
             }),
             -- configure lspkind for vs-code like pictograms in completion menu
             formatting = {

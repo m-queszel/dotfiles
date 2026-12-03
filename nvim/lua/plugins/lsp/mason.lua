@@ -20,6 +20,7 @@ return {
                 -- list of servers for mason to install
                 ensure_installed = {
                     "stylua",
+                    "lua_ls",
                     "vue_ls",
                     "ts_ls",
                 },

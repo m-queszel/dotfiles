@@ -57,4 +57,5 @@ Scripts must run on macOS's bash 3.2 and BSD tools as well as on Linux.
 ```bash
 tests/cockpit-test.sh         # tmux cockpit, on a scratch tmux server
 tests/claude-config-test.sh   # Claude setup and the linker, in a temp home
+nvim -l tests/nvim-spell-completion-test.lua   # spelling fixes in the nvim completion menu
 ```

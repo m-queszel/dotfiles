@@ -1,6 +1,6 @@
 typeset -g _pp_glyph
 
-if [[ $TERM != xterm-kitty && ! ( -n $TMUX && $(tmux display -p '#{client_termname}' 2>/dev/null) == xterm-kitty ) ]]; then
+if [[ $TERM != xterm-kitty && ! ( -n $TMUX && $(tmux display -p '#{client_termname} #{pane_tty}' 2>/dev/null) == "xterm-kitty $TTY" ) ]]; then
     PROMPT+=$'\n''%(?.%F{green}.%F{red})❯%f '
     return 0
 fi

@@ -2,13 +2,17 @@ return {
   "stevearc/conform.nvim",
   opts = {},
   config = function()
+    local prettier = { "prettierd", "prettier" }
     require("conform").setup({
       formatters_by_ft = {
         lua = { "stylua" },
         python = { "isort", "black" },
         rust = { "rustfmt" },
-        javascript = { "prettierd", "prettier" },
-        vue = { "prettierd", "prettier" },
+        javascript = prettier,
+        javascriptreact = prettier,
+        typescript = prettier,
+        typescriptreact = prettier,
+        vue = prettier,
         php = { "pint" },
         blade = { "pint" },
       },

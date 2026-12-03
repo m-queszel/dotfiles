@@ -60,17 +60,8 @@ return {
             filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
         })
         vim.lsp.config("lua_ls", {
-            settings = { -- custom settings for lua
-                Lua = {
-                    workspace = {
-                        -- make language server aware of runtime files
-                        library = {
-                            [vim.fn.expand("$VIMRUNTIME/lua")] = true,
-                            [vim.fn.stdpath("config") .. "/lua"] = true,
-                        },
-                    },
-                },
-            },
+            capabilities = capabilities,
+            on_attach = on_attach,
         })
     end,
 }
